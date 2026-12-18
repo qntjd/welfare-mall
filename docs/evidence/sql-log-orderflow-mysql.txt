@@ -1,0 +1,1039 @@
+﻿Initialized native services in: C:\Users\quiop\.gradle\native
+Initialized jansi services in: C:\Users\quiop\.gradle\native
+Found daemon DaemonInfo{pid=29728, address=[5b39ec89-a5e2-42ef-a5d6-b158d3bd8574 port:62042, addresses:[/127.0.0.1]], state=Idle, lastBusy=1796290908653, context=DefaultDaemonContext[uid=6a7068ac-8e1a-4a96-835a-6f2345e3bd65,javaHome=C:\Users\quiop\.vscode\extensions\redhat.java-1.58.0-win32-x64\jre\25.0.4.1-win32-x86_64,javaVersion=25,javaVendor=Eclipse Adoptium,daemonRegistryDir=C:\Users\quiop\.gradle\daemon,pid=29728,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=384m,-XX:+HeapDumpOnOutOfMemoryError,-Xms256m,-Xmx512m,-Dfile.encoding=UTF-8,-Duser.country=KR,-Duser.language=ko,-Duser.variant]} however its context does not match the desired criteria.
+JVM is incompatible.
+Wanted: DaemonRequestContext{jvmCriteria=C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot (no JDK specified, using current Java home), daemonOpts=[-XX:MaxMetaspaceSize=384m, -XX:+HeapDumpOnOutOfMemoryError, -Xms256m, -Xmx512m, -Dfile.encoding=x-windows-949, -Duser.country=KR, -Duser.language=ko, -Duser.variant], applyInstrumentationAgent=true, nativeServicesMode=ENABLED, priority=NORMAL}
+Actual: DefaultDaemonContext[uid=6a7068ac-8e1a-4a96-835a-6f2345e3bd65,javaHome=C:\Users\quiop\.vscode\extensions\redhat.java-1.58.0-win32-x64\jre\25.0.4.1-win32-x86_64,javaVersion=25,javaVendor=Eclipse Adoptium,daemonRegistryDir=C:\Users\quiop\.gradle\daemon,pid=29728,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=384m,-XX:+HeapDumpOnOutOfMemoryError,-Xms256m,-Xmx512m,-Dfile.encoding=UTF-8,-Duser.country=KR,-Duser.language=ko,-Duser.variant]
+
+  Looking for a different daemon...
+Found daemon DaemonInfo{pid=41660, address=[bdae9009-ac58-418e-b192-365d11e41743 port:62047, addresses:[/127.0.0.1]], state=Idle, lastBusy=1796290913347, context=DefaultDaemonContext[uid=aecd738e-1a09-4c3b-bd22-548531cea888,javaHome=C:\Program Files\Eclipse Adoptium\jdk-21.0.12.101-hotspot,javaVersion=21,javaVendor=Eclipse Adoptium,daemonRegistryDir=C:\Users\quiop\.gradle\daemon,pid=41660,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=384m,-XX:+HeapDumpOnOutOfMemoryError,-Xms256m,-Xmx512m,-Dfile.encoding=UTF-8,-Duser.country=KR,-Duser.language=ko,-Duser.variant]} however its context does not match the desired criteria.
+JVM is incompatible.
+Wanted: DaemonRequestContext{jvmCriteria=C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot (no JDK specified, using current Java home), daemonOpts=[-XX:MaxMetaspaceSize=384m, -XX:+HeapDumpOnOutOfMemoryError, -Xms256m, -Xmx512m, -Dfile.encoding=x-windows-949, -Duser.country=KR, -Duser.language=ko, -Duser.variant], applyInstrumentationAgent=true, nativeServicesMode=ENABLED, priority=NORMAL}
+Actual: DefaultDaemonContext[uid=aecd738e-1a09-4c3b-bd22-548531cea888,javaHome=C:\Program Files\Eclipse Adoptium\jdk-21.0.12.101-hotspot,javaVersion=21,javaVendor=Eclipse Adoptium,daemonRegistryDir=C:\Users\quiop\.gradle\daemon,pid=41660,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=384m,-XX:+HeapDumpOnOutOfMemoryError,-Xms256m,-Xmx512m,-Dfile.encoding=UTF-8,-Duser.country=KR,-Duser.language=ko,-Duser.variant]
+
+  Looking for a different daemon...
+The client will now receive all logging from the daemon (pid: 25184). The daemon log file: C:\Users\quiop\.gradle\daemon\8.14.3\daemon-25184.out.log
+Starting 10th build in daemon [uptime: 36 mins 29.636 secs, performance: 100%, GC rate: 0.00/s, heap usage: 0% of 512 MiB, non-heap usage: 19% of 384 MiB]
+Using 16 worker leases.
+Now considering [C:\Users\quiop\Downloads\welfare-mall\welfare-mall] as hierarchies to watch
+Watching the file system is configured to be enabled if available
+File system watching is active
+Starting Build
+Settings evaluated using settings file 'C:\Users\quiop\Downloads\welfare-mall\welfare-mall\settings.gradle'.
+Projects loaded. Root project using build file 'C:\Users\quiop\Downloads\welfare-mall\welfare-mall\build.gradle'.
+Included projects: [root project 'welfare-mall']
+
+> Configure project :
+Evaluating root project 'welfare-mall' using build file 'C:\Users\quiop\Downloads\welfare-mall\welfare-mall\build.gradle'.
+Resolved plugin [id: 'java']
+Resolved plugin [id: 'org.springframework.boot', version: '3.5.0']
+Resolved plugin [id: 'io.spring.dependency-management', version: '1.1.7']
+Applying dependency management to configuration 'annotationProcessor' in project 'welfare-mall'
+Applying dependency management to configuration 'apiElements' in project 'welfare-mall'
+Applying dependency management to configuration 'archives' in project 'welfare-mall'
+Applying dependency management to configuration 'bootArchives' in project 'welfare-mall'
+Applying dependency management to configuration 'compileClasspath' in project 'welfare-mall'
+Applying dependency management to configuration 'compileOnly' in project 'welfare-mall'
+Applying dependency management to configuration 'default' in project 'welfare-mall'
+Applying dependency management to configuration 'developmentOnly' in project 'welfare-mall'
+Applying dependency management to configuration 'implementation' in project 'welfare-mall'
+Applying dependency management to configuration 'mainSourceElements' in project 'welfare-mall'
+Applying dependency management to configuration 'productionRuntimeClasspath' in project 'welfare-mall'
+Applying dependency management to configuration 'runtimeClasspath' in project 'welfare-mall'
+Applying dependency management to configuration 'runtimeElements' in project 'welfare-mall'
+Applying dependency management to configuration 'runtimeOnly' in project 'welfare-mall'
+Applying dependency management to configuration 'testAndDevelopmentOnly' in project 'welfare-mall'
+Applying dependency management to configuration 'testAnnotationProcessor' in project 'welfare-mall'
+Applying dependency management to configuration 'testCompileClasspath' in project 'welfare-mall'
+Applying dependency management to configuration 'testCompileOnly' in project 'welfare-mall'
+Applying dependency management to configuration 'testImplementation' in project 'welfare-mall'
+Applying dependency management to configuration 'testResultsElementsForTest' in project 'welfare-mall'
+Applying dependency management to configuration 'testRuntimeClasspath' in project 'welfare-mall'
+Applying dependency management to configuration 'testRuntimeOnly' in project 'welfare-mall'
+All projects evaluated.
+Task name matched 'test'
+Selected primary task 'test' from project :
+Resolving global dependency management for project 'welfare-mall'
+Excluding [com.google.protobuf:protobuf-java]
+Excluding []
+Excluding []
+Excluding []
+Excluding []
+Excluding []
+Tasks to be executed: [task ':compileJava', task ':processResources', task ':classes', task ':compileTestJava', task ':processTestResources', task ':testClasses', task ':test']
+Tasks that were excluded: []
+Resolve mutations for :compileJava (Thread[Execution worker,5,main]) started.
+:compileJava (Thread[Execution worker Thread 9,5,main]) started.
+
+> Task :compileJava
+Custom actions are attached to task ':compileJava'.
+Caching disabled for task ':compileJava' because:
+  Build cache is disabled
+Task ':compileJava' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+The input changes require a full rebuild for incremental task ':compileJava'.
+Compilation mode: in-process compilation
+Full recompilation is required because no incremental change information is available. This is usually caused by clean builds or changing compiler arguments.
+Compiling with toolchain 'C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot'.
+Compiling with JDK Java compiler API.
+Class dependency analysis for incremental compilation took 0.067 secs.
+Created classpath snapshot for incremental compilation in 0.038 secs.
+Resolve mutations for :processResources (Thread[Execution worker Thread 9,5,main]) started.
+:processResources (Thread[Execution worker Thread 9,5,main]) started.
+
+> Task :processResources
+Caching disabled for task ':processResources' because:
+  Build cache is disabled
+  Not worth caching
+Task ':processResources' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+Resolve mutations for :classes (Thread[Execution worker Thread 9,5,main]) started.
+:classes (Thread[Execution worker Thread 9,5,main]) started.
+
+> Task :classes
+Skipping task ':classes' as it has no actions.
+Resolve mutations for :compileTestJava (Thread[Execution worker Thread 9,5,main]) started.
+:compileTestJava (Thread[Execution worker Thread 9,5,main]) started.
+
+> Task :compileTestJava
+Custom actions are attached to task ':compileTestJava'.
+Caching disabled for task ':compileTestJava' because:
+  Build cache is disabled
+Task ':compileTestJava' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+The input changes require a full rebuild for incremental task ':compileTestJava'.
+Compilation mode: in-process compilation
+Full recompilation is required because no incremental change information is available. This is usually caused by clean builds or changing compiler arguments.
+Compiling with toolchain 'C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot'.
+Compiling with JDK Java compiler API.
+Class dependency analysis for incremental compilation took 0.026 secs.
+Created classpath snapshot for incremental compilation in 0.039 secs.
+Resolve mutations for :processTestResources (Thread[Execution worker Thread 9,5,main]) started.
+:processTestResources (Thread[Execution worker Thread 9,5,main]) started.
+
+> Task :processTestResources NO-SOURCE
+Skipping task ':processTestResources' as it has no source files and no previous output files.
+Resolve mutations for :testClasses (Thread[Execution worker Thread 12,5,main]) started.
+:testClasses (Thread[Execution worker Thread 7,5,main]) started.
+
+> Task :testClasses
+Skipping task ':testClasses' as it has no actions.
+Resolve mutations for :test (Thread[Execution worker Thread 7,5,main]) started.
+:test (Thread[Execution worker Thread 7,5,main]) started.
+Gradle Test Executor 10 started executing tests.
+
+> Task :test
+Caching disabled for task ':test' because:
+  Build cache is disabled
+Task ':test' is not up-to-date because:
+  Executed with '--rerun-tasks'.
+Starting process 'Gradle Test Executor 10'. Working directory: C:\Users\quiop\Downloads\welfare-mall\welfare-mall Command: C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot\bin\java.exe -Dorg.gradle.internal.worker.tmpdir=C:\Users\quiop\Downloads\welfare-mall\welfare-mall\build\tmp\test\work @C:\Users\quiop\.gradle\.tmp\gradle-worker-classpath15864875608947297597txt -Xmx512m -Dfile.encoding=x-windows-949 -Duser.country=KR -Duser.language=ko -Duser.variant -ea worker.org.gradle.process.internal.worker.GradleWorkerMain 'Gradle Test Executor 10'
+Successfully started process 'Gradle Test Executor 10'
+
+OrderFlowTest STANDARD_OUT
+    19:30:51.527 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.mall.OrderFlowTest]: OrderFlowTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+    19:30:51.687 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.mall.MallApplication for test class com.example.mall.OrderFlowTest
+
+      .   ____          _            __ _ _
+     /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+    ( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+     \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+      '  |____| .__|_| |_|_| |_\__, | / / / /
+     =========|_|==============|___/=/_/_/_/
+
+     :: Spring Boot ::                (v3.5.0)
+
+    2026-12-18T19:30:52.253+09:00  INFO 4504 --- [    Test worker] com.example.mall.OrderFlowTest           : Starting OrderFlowTest using Java 17.0.17 with PID 4504 (started by quiop in C:\Users\quiop\Downloads\welfare-mall\welfare-mall)
+    2026-12-18T19:30:52.255+09:00  INFO 4504 --- [    Test worker] com.example.mall.OrderFlowTest           : The following 1 profile is active: "mysql"
+    2026-12-18T19:30:53.091+09:00  INFO 4504 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+    2026-12-18T19:30:53.198+09:00  INFO 4504 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 90 ms. Found 7 JPA repository interfaces.
+    2026-12-18T19:30:54.009+09:00  INFO 4504 --- [    Test worker] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+    2026-12-18T19:30:54.383+09:00  INFO 4504 --- [    Test worker] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 6.6.15.Final
+    2026-12-18T19:30:54.590+09:00  INFO 4504 --- [    Test worker] o.h.c.internal.RegionFactoryInitiator    : HHH000026: Second-level cache disabled
+    2026-12-18T19:30:56.069+09:00  INFO 4504 --- [    Test worker] o.s.o.j.p.SpringPersistenceUnitInfo      : No LoadTimeWeaver setup: ignoring JPA class transformer
+    2026-12-18T19:30:56.235+09:00  INFO 4504 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+    2026-12-18T19:30:57.279+09:00  INFO 4504 --- [    Test worker] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Added connection com.mysql.cj.jdbc.ConnectionImpl@65503a26
+    2026-12-18T19:30:57.284+09:00  INFO 4504 --- [    Test worker] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+    2026-12-18T19:30:57.658+09:00  INFO 4504 --- [    Test worker] org.hibernate.orm.connections.pooling    : HHH10001005: Database info:
+    	Database JDBC URL [Connecting through datasource 'HikariDataSource (HikariPool-1)']
+    	Database driver: undefined/unknown
+    	Database version: 8.4.13
+    	Autocommit mode: undefined/unknown
+    	Isolation level: undefined/unknown
+    	Minimum pool size: undefined/unknown
+    	Maximum pool size: undefined/unknown
+    2026-12-18T19:31:02.284+09:00  INFO 4504 --- [    Test worker] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+    2026-12-18T19:31:02.301+09:00  INFO 4504 --- [    Test worker] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+    2026-12-18T19:31:03.246+09:00  INFO 4504 --- [    Test worker] o.s.d.j.r.query.QueryEnhancerFactory     : Hibernate is in classpath; If applicable, HQL parser will be used.
+    2026-12-18T19:31:07.729+09:00  INFO 4504 --- [    Test worker] com.example.mall.OrderFlowTest           : Started OrderFlowTest in 15.849 seconds (process running for 17.186)
+
+
+> Task :test
+
+OrderFlowTest > 포인트 부족: 먼저 차감한 재고까지 롤백되고 주문 행도 남지 않는다 STANDARD_OUT
+    Hibernate: 
+        insert 
+        into
+            product
+            (name, price, stock) 
+        values
+            (?, ?, ?)
+    Hibernate: 
+        insert 
+        into
+            member
+            (name) 
+        values
+            (?)
+    Hibernate: 
+        select
+            count(*) 
+        from
+            point_account pa1_0 
+        where
+            pa1_0.member_id=?
+    Hibernate: 
+        select
+            pa1_0.member_id,
+            pa1_0.balance 
+        from
+            point_account pa1_0 
+        where
+            pa1_0.member_id=?
+    Hibernate: 
+        insert 
+        into
+            point_account
+            (balance, member_id) 
+        values
+            (?, ?)
+    Hibernate: 
+        select
+            pa1_0.balance 
+        from
+            point_account pa1_0 
+        where
+            pa1_0.member_id=?
+    Hibernate: 
+        insert 
+        into
+            point_ledger
+            (amount, balance_after, created_at, member_id, order_id, type) 
+        values
+            (?, ?, ?, ?, ?, ?)
+    Hibernate: 
+        select
+            o1_0.id,
+            o1_0.created_at,
+            o1_0.fail_reason,
+            o1_0.idempotency_key,
+            o1_0.member_id,
+            o1_0.order_no,
+            o1_0.pg_amount,
+            o1_0.point_amount,
+            o1_0.request_hash,
+            o1_0.status,
+            o1_0.total_amount,
+            o1_0.updated_at 
+        from
+            orders o1_0 
+        where
+            o1_0.member_id=? 
+            and o1_0.idempotency_key=?
+    Hibernate: 
+        select
+            count(*) 
+        from
+            member m1_0 
+        where
+            m1_0.id=?
+    Hibernate: 
+        select
+            p1_0.id,
+            p1_0.name,
+            p1_0.price,
+            p1_0.stock 
+        from
+            product p1_0 
+        where
+            p1_0.id=?
+    Hibernate: 
+        insert 
+        into
+            orders
+            (created_at, fail_reason, idempotency_key, member_id, order_no, pg_amount, point_amount, request_hash, status, total_amount, updated_at) 
+        values
+            (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    Hibernate: 
+        update
+            product p1_0 
+        set
+            stock=(p1_0.stock-?) 
+        where
+            p1_0.id=? 
+            and p1_0.stock>=?
+    Hibernate: 
+        insert 
+        into
+            order_item
+            (order_id, product_id, quantity, unit_price) 
+        values
+            (?, ?, ?, ?)
+    Hibernate: 
+        update
+            point_account pa1_0 
+        set
+            balance=(pa1_0.balance-?) 
+        where
+            pa1_0.member_id=? 
+            and pa1_0.balance>=?
+    Hibernate: 
+        select
+            p1_0.id,
+            p1_0.name,
+            p1_0.price,
+            p1_0.stock 
+        from
+            product p1_0 
+        where
+            p1_0.id=?
+    Hibernate: 
+        select
+            pa1_0.member_id,
+            pa1_0.balance 
+        from
+            point_account pa1_0 
+        where
+            pa1_0.member_id=?
+    Hibernate: 
+        select
+            count(*) 
+        from
+            orders o1_0
+    Hibernate: 
+        select
+            count(*) 
+        from
+            order_item oi1_0
+
+OrderFlowTest > 포인트 전액 결제: 재고와 포인트가 차감되고 PG 는 호출되지 않는다 STANDARD_OUT
+    Hibernate: 
+        insert 
+        into
+            product
+            (name, price, stock) 
+        values
+            (?, ?, ?)
+    Hibernate: 
+        insert 
+        into
+            member
+            (name) 
+        values
+            (?)
+    Hibernate: 
+        select
+            count(*) 
+        from
+            point_account pa1_0 
+        where
+            pa1_0.member_id=?
+    Hibernate: 
+        select
+            pa1_0.member_id,
+            pa1_0.balance 
+        from
+            point_account pa1_0 
+        where
+            pa1_0.member_id=?
+    Hibernate: 
+        insert 
+        into
+            point_account
+            (balance, member_id) 
+        values
+            (?, ?)
+    Hibernate: 
+        select
+            pa1_0.balance 
+        from
+            point_account pa1_0 
+        where
+            pa1_0.member_id=?
+    Hibernate: 
+        insert 
+        into
+            point_ledger
+            (amount, balance_after, created_at, member_id, order_id, type) 
+        values
+            (?, ?, ?, ?, ?, ?)
+    Hibernate: 
+        select
+            o1_0.id,
+            o1_0.created_at,
+            o1_0.fail_reason,
+            o1_0.idempotency_key,
+            o1_0.member_id,
+            o1_0.order_no,
+            o1_0.pg_amount,
+            o1_0.point_amount,
+            o1_0.request_hash,
+            o1_0.status,
+            o1_0.total_amount,
+            o1_0.updated_at 
+        from
+            orders o1_0 
+        where
+            o1_0.member_id=? 
+            and o1_0.idempotency_key=?
+    Hibernate: 
+        select
+            count(*) 
+        from
+            member m1_0 
+        where
+            m1_0.id=?
+    Hibernate: 
+        select
+            p1_0.id,
+            p1_0.name,
+            p1_0.price,
+            p1_0.stock 
+        from
+            product p1_0 
+        where
+            p1_0.id=?
+    Hibernate: 
+        insert 
+        into
+            orders
+            (created_at, fail_reason, idempotency_key, member_id, order_no, pg_amount, point_amount, request_hash, status, total_amount, updated_at) 
+        values
+            (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    Hibernate: 
+        update
+            product p1_0 
+        set
+            stock=(p1_0.stock-?) 
+        where
+            p1_0.id=? 
+            and p1_0.stock>=?
+    Hibernate: 
+        insert 
+        into
+            order_item
+            (order_id, product_id, quantity, unit_price) 
+        values
+            (?, ?, ?, ?)
+    Hibernate: 
+        update
+            point_account pa1_0 
+        set
+            balance=(pa1_0.balance-?) 
+        where
+            pa1_0.member_id=? 
+            and pa1_0.balance>=?
+    Hibernate: 
+        select
+            pa1_0.balance 
+        from
+            point_account pa1_0 
+        where
+            pa1_0.member_id=?
+    Hibernate: 
+        insert 
+        into
+            point_ledger
+            (amount, balance_after, created_at, member_id, order_id, type) 
+        values
+            (?, ?, ?, ?, ?, ?)
+    Hibernate: 
+        select
+            o1_0.id,
+            o1_0.created_at,
+            o1_0.fail_reason,
+            o1_0.idempotency_key,
+            o1_0.member_id,
+            o1_0.order_no,
+            o1_0.pg_amount,
+            o1_0.point_amount,
+            o1_0.request_hash,
+            o1_0.status,
+            o1_0.total_amount,
+            o1_0.updated_at 
+        from
+            orders o1_0 
+        where
+            o1_0.id=?
+    Hibernate: 
+        update
+            orders o1_0 
+        set
+            status=?,
+            fail_reason=?,
+            updated_at=? 
+        where
+            o1_0.id=? 
+            and o1_0.status=?
+    Hibernate: 
+        select
+            o1_0.id,
+            o1_0.created_at,
+            o1_0.fail_reason,
+            o1_0.idempotency_key,
+            o1_0.member_id,
+            o1_0.order_no,
+            o1_0.pg_amount,
+            o1_0.point_amount,
+            o1_0.request_hash,
+            o1_0.status,
+            o1_0.total_amount,
+            o1_0.updated_at 
+        from
+            orders o1_0 
+        where
+            o1_0.id=?
+    Hibernate: 
+        select
+            p1_0.id,
+            p1_0.name,
+            p1_0.price,
+            p1_0.stock 
+        from
+            product p1_0 
+        where
+            p1_0.id=?
+    Hibernate: 
+        select
+            pa1_0.member_id,
+            pa1_0.balance 
+        from
+            point_account pa1_0 
+        where
+            pa1_0.member_id=?
+    Hibernate: 
+        select
+            count(*) 
+        from
+            payment p1_0
+    Hibernate: 
+        select
+            pl1_0.id,
+            pl1_0.amount,
+            pl1_0.balance_after,
+            pl1_0.created_at,
+            pl1_0.member_id,
+            pl1_0.order_id,
+            pl1_0.type 
+        from
+            point_ledger pl1_0 
+        where
+            pl1_0.member_id=? 
+        order by
+            pl1_0.id
+    Hibernate: 
+        select
+            pa1_0.member_id,
+            pa1_0.balance 
+        from
+            point_account pa1_0 
+        where
+            pa1_0.member_id=?
+
+OrderFlowTest > 혼합결제: 포인트 + PG 승인, 결제 기록이 APPROVED 로 남는다 STANDARD_OUT
+    Hibernate: 
+        insert 
+        into
+            product
+            (name, price, stock) 
+        values
+            (?, ?, ?)
+    Hibernate: 
+        insert 
+        into
+            member
+            (name) 
+        values
+            (?)
+    Hibernate: 
+        select
+            count(*) 
+        from
+            point_account pa1_0 
+        where
+            pa1_0.member_id=?
+    Hibernate: 
+        select
+            pa1_0.member_id,
+            pa1_0.balance 
+        from
+            point_account pa1_0 
+        where
+            pa1_0.member_id=?
+    Hibernate: 
+        insert 
+        into
+            point_account
+            (balance, member_id) 
+        values
+            (?, ?)
+    Hibernate: 
+        select
+            pa1_0.balance 
+        from
+            point_account pa1_0 
+        where
+            pa1_0.member_id=?
+    Hibernate: 
+        insert 
+        into
+            point_ledger
+            (amount, balance_after, created_at, member_id, order_id, type) 
+        values
+            (?, ?, ?, ?, ?, ?)
+    Hibernate: 
+        select
+            o1_0.id,
+            o1_0.created_at,
+            o1_0.fail_reason,
+            o1_0.idempotency_key,
+            o1_0.member_id,
+            o1_0.order_no,
+            o1_0.pg_amount,
+            o1_0.point_amount,
+            o1_0.request_hash,
+            o1_0.status,
+            o1_0.total_amount,
+            o1_0.updated_at 
+        from
+            orders o1_0 
+        where
+            o1_0.member_id=? 
+            and o1_0.idempotency_key=?
+    Hibernate: 
+        select
+            count(*) 
+        from
+            member m1_0 
+        where
+            m1_0.id=?
+    Hibernate: 
+        select
+            p1_0.id,
+            p1_0.name,
+            p1_0.price,
+            p1_0.stock 
+        from
+            product p1_0 
+        where
+            p1_0.id=?
+    Hibernate: 
+        insert 
+        into
+            orders
+            (created_at, fail_reason, idempotency_key, member_id, order_no, pg_amount, point_amount, request_hash, status, total_amount, updated_at) 
+        values
+            (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    Hibernate: 
+        update
+            product p1_0 
+        set
+            stock=(p1_0.stock-?) 
+        where
+            p1_0.id=? 
+            and p1_0.stock>=?
+    Hibernate: 
+        insert 
+        into
+            order_item
+            (order_id, product_id, quantity, unit_price) 
+        values
+            (?, ?, ?, ?)
+    Hibernate: 
+        update
+            point_account pa1_0 
+        set
+            balance=(pa1_0.balance-?) 
+        where
+            pa1_0.member_id=? 
+            and pa1_0.balance>=?
+    Hibernate: 
+        select
+            pa1_0.balance 
+        from
+            point_account pa1_0 
+        where
+            pa1_0.member_id=?
+    Hibernate: 
+        insert 
+        into
+            point_ledger
+            (amount, balance_after, created_at, member_id, order_id, type) 
+        values
+            (?, ?, ?, ?, ?, ?)
+    Hibernate: 
+        select
+            o1_0.id,
+            o1_0.created_at,
+            o1_0.fail_reason,
+            o1_0.idempotency_key,
+            o1_0.member_id,
+            o1_0.order_no,
+            o1_0.pg_amount,
+            o1_0.point_amount,
+            o1_0.request_hash,
+            o1_0.status,
+            o1_0.total_amount,
+            o1_0.updated_at 
+        from
+            orders o1_0 
+        where
+            o1_0.id=?
+    Hibernate: 
+        update
+            orders o1_0 
+        set
+            status=?,
+            fail_reason=?,
+            updated_at=? 
+        where
+            o1_0.id=? 
+            and o1_0.status=?
+    Hibernate: 
+        insert 
+        into
+            payment
+            (amount, created_at, fail_reason, order_id, order_no, pg_tx_id, status) 
+        values
+            (?, ?, ?, ?, ?, ?, ?)
+    Hibernate: 
+        select
+            o1_0.id,
+            o1_0.created_at,
+            o1_0.fail_reason,
+            o1_0.idempotency_key,
+            o1_0.member_id,
+            o1_0.order_no,
+            o1_0.pg_amount,
+            o1_0.point_amount,
+            o1_0.request_hash,
+            o1_0.status,
+            o1_0.total_amount,
+            o1_0.updated_at 
+        from
+            orders o1_0 
+        where
+            o1_0.id=?
+    Hibernate: 
+        select
+            pa1_0.member_id,
+            pa1_0.balance 
+        from
+            point_account pa1_0 
+        where
+            pa1_0.member_id=?
+    Hibernate: 
+        select
+            p1_0.id,
+            p1_0.amount,
+            p1_0.created_at,
+            p1_0.fail_reason,
+            p1_0.order_id,
+            p1_0.order_no,
+            p1_0.pg_tx_id,
+            p1_0.status 
+        from
+            payment p1_0
+
+OrderFlowTest > PG 결제 수단 없이 포인트로 모자란 금액이 남으면 400 STANDARD_OUT
+    Hibernate: 
+        insert 
+        into
+            product
+            (name, price, stock) 
+        values
+            (?, ?, ?)
+    Hibernate: 
+        insert 
+        into
+            member
+            (name) 
+        values
+            (?)
+    Hibernate: 
+        select
+            count(*) 
+        from
+            point_account pa1_0 
+        where
+            pa1_0.member_id=?
+    Hibernate: 
+        select
+            pa1_0.member_id,
+            pa1_0.balance 
+        from
+            point_account pa1_0 
+        where
+            pa1_0.member_id=?
+    Hibernate: 
+        insert 
+        into
+            point_account
+            (balance, member_id) 
+        values
+            (?, ?)
+    Hibernate: 
+        select
+            pa1_0.balance 
+        from
+            point_account pa1_0 
+        where
+            pa1_0.member_id=?
+    Hibernate: 
+        insert 
+        into
+            point_ledger
+            (amount, balance_after, created_at, member_id, order_id, type) 
+        values
+            (?, ?, ?, ?, ?, ?)
+    Hibernate: 
+        select
+            o1_0.id,
+            o1_0.created_at,
+            o1_0.fail_reason,
+            o1_0.idempotency_key,
+            o1_0.member_id,
+            o1_0.order_no,
+            o1_0.pg_amount,
+            o1_0.point_amount,
+            o1_0.request_hash,
+            o1_0.status,
+            o1_0.total_amount,
+            o1_0.updated_at 
+        from
+            orders o1_0 
+        where
+            o1_0.member_id=? 
+            and o1_0.idempotency_key=?
+    Hibernate: 
+        select
+            count(*) 
+        from
+            member m1_0 
+        where
+            m1_0.id=?
+    Hibernate: 
+        select
+            p1_0.id,
+            p1_0.name,
+            p1_0.price,
+            p1_0.stock 
+        from
+            product p1_0 
+        where
+            p1_0.id=?
+    Hibernate: 
+        select
+            p1_0.id,
+            p1_0.name,
+            p1_0.price,
+            p1_0.stock 
+        from
+            product p1_0 
+        where
+            p1_0.id=?
+
+OrderFlowTest > 여러 상품 중 하나가 품절: 앞서 차감한 상품 재고도 롤백된다 (원자성) STANDARD_OUT
+    Hibernate: 
+        insert 
+        into
+            product
+            (name, price, stock) 
+        values
+            (?, ?, ?)
+    Hibernate: 
+        insert 
+        into
+            product
+            (name, price, stock) 
+        values
+            (?, ?, ?)
+    Hibernate: 
+        insert 
+        into
+            member
+            (name) 
+        values
+            (?)
+    Hibernate: 
+        select
+            count(*) 
+        from
+            point_account pa1_0 
+        where
+            pa1_0.member_id=?
+    Hibernate: 
+        select
+            pa1_0.member_id,
+            pa1_0.balance 
+        from
+            point_account pa1_0 
+        where
+            pa1_0.member_id=?
+    Hibernate: 
+        insert 
+        into
+            point_account
+            (balance, member_id) 
+        values
+            (?, ?)
+    Hibernate: 
+        select
+            pa1_0.balance 
+        from
+            point_account pa1_0 
+        where
+            pa1_0.member_id=?
+    Hibernate: 
+        insert 
+        into
+            point_ledger
+            (amount, balance_after, created_at, member_id, order_id, type) 
+        values
+            (?, ?, ?, ?, ?, ?)
+    Hibernate: 
+        select
+            o1_0.id,
+            o1_0.created_at,
+            o1_0.fail_reason,
+            o1_0.idempotency_key,
+            o1_0.member_id,
+            o1_0.order_no,
+            o1_0.pg_amount,
+            o1_0.point_amount,
+            o1_0.request_hash,
+            o1_0.status,
+            o1_0.total_amount,
+            o1_0.updated_at 
+        from
+            orders o1_0 
+        where
+            o1_0.member_id=? 
+            and o1_0.idempotency_key=?
+    Hibernate: 
+        select
+            count(*) 
+        from
+            member m1_0 
+        where
+            m1_0.id=?
+    Hibernate: 
+        select
+            p1_0.id,
+            p1_0.name,
+            p1_0.price,
+            p1_0.stock 
+        from
+            product p1_0 
+        where
+            p1_0.id=?
+    Hibernate: 
+        select
+            p1_0.id,
+            p1_0.name,
+            p1_0.price,
+            p1_0.stock 
+        from
+            product p1_0 
+        where
+            p1_0.id=?
+    Hibernate: 
+        insert 
+        into
+            orders
+            (created_at, fail_reason, idempotency_key, member_id, order_no, pg_amount, point_amount, request_hash, status, total_amount, updated_at) 
+        values
+            (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    Hibernate: 
+        update
+            product p1_0 
+        set
+            stock=(p1_0.stock-?) 
+        where
+            p1_0.id=? 
+            and p1_0.stock>=?
+    Hibernate: 
+        insert 
+        into
+            order_item
+            (order_id, product_id, quantity, unit_price) 
+        values
+            (?, ?, ?, ?)
+    Hibernate: 
+        update
+            product p1_0 
+        set
+            stock=(p1_0.stock-?) 
+        where
+            p1_0.id=? 
+            and p1_0.stock>=?
+    Hibernate: 
+        select
+            p1_0.id,
+            p1_0.name,
+            p1_0.price,
+            p1_0.stock 
+        from
+            product p1_0 
+        where
+            p1_0.id=?
+    Hibernate: 
+        select
+            pa1_0.member_id,
+            pa1_0.balance 
+        from
+            point_account pa1_0 
+        where
+            pa1_0.member_id=?
+    Hibernate: 
+        select
+            count(*) 
+        from
+            orders o1_0
+    Hibernate: 
+        select
+            pl1_0.id,
+            pl1_0.amount,
+            pl1_0.balance_after,
+            pl1_0.created_at,
+            pl1_0.member_id,
+            pl1_0.order_id,
+            pl1_0.type 
+        from
+            point_ledger pl1_0 
+        where
+            pl1_0.member_id=? 
+        order by
+            pl1_0.id
+
+Gradle Test Executor 10 finished executing tests.
+2026-12-18T19:31:11.026+09:00  INFO 4504 --- [ionShutdownHook] j.LocalContainerEntityManagerFactoryBean : Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-18T19:31:11.032+09:00  INFO 4504 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown initiated...
+2026-12-18T19:31:11.064+09:00  INFO 4504 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
+
+> Task :test
+Finished generating test XML results (0.012 secs) into: C:\Users\quiop\Downloads\welfare-mall\welfare-mall\build\test-results\test
+Generating HTML test report...
+Finished generating test html results (0.032 secs) into: C:\Users\quiop\Downloads\welfare-mall\welfare-mall\build\reports\tests\test
+
+[Incubating] Problems report is available at: file:///C:/Users/quiop/Downloads/welfare-mall/welfare-mall/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 30s
+4 actionable tasks: 4 executed
+Watched directory hierarchies: [C:\Users\quiop\Downloads\welfare-mall\welfare-mall]

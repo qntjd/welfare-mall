@@ -1,0 +1,39 @@
+﻿*************************** 1. row ***************************
+           id: 1
+  select_type: UPDATE
+        table: p1_0
+   partitions: NULL
+         type: range
+possible_keys: PRIMARY
+          key: PRIMARY
+      key_len: 8
+          ref: const
+         rows: 1
+     filtered: 100.00
+        Extra: Using where
+*************************** 1. row ***************************
+           id: 1
+  select_type: UPDATE
+        table: pa1_0
+   partitions: NULL
+         type: range
+possible_keys: PRIMARY
+          key: PRIMARY
+      key_len: 8
+          ref: const
+         rows: 1
+     filtered: 100.00
+        Extra: Using where
+*************************** 1. row ***************************
+           id: 1
+  select_type: UPDATE
+        table: o1_0
+   partitions: NULL
+         type: range
+possible_keys: PRIMARY,idx_orders_status_created
+          key: PRIMARY
+      key_len: 8
+          ref: const
+         rows: 1
+     filtered: 100.00
+        Extra: Using where
