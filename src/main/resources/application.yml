@@ -1,0 +1,21 @@
+spring:
+  datasource:
+    # 컨텍스트마다 별도 인메모리 DB (테스트 컨텍스트 간 간섭 방지)
+    url: jdbc:h2:mem:mall-${random.uuid};DB_CLOSE_DELAY=-1;LOCK_TIMEOUT=10000
+    hikari:
+      maximum-pool-size: 30
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    open-in-view: false      # PG 호출 같은 느린 구간에서 DB 커넥션을 붙잡지 않는다
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: false
+
+mall:
+  # SAFE : 조건부 UPDATE (운영 구현)
+  # NAIVE: 읽고-검사하고-쓰는 락 없는 구현 (개선 전 상태 재현용, 운영 사용 금지)
+  concurrency-mode: SAFE
+  naive-delay-ms: 0          # NAIVE에서 경합 구간을 넓히기 위한 지연(baseline 테스트에서만 사용)
+  mock-pg-latency-ms: 0      # 모의 PG 응답 지연

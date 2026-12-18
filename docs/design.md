@@ -1,0 +1,64 @@
+# 설계 노트
+
+## 1. ERD
+```mermaid
+erDiagram
+    member ||--o| point_account : has
+    member ||--o{ point_ledger : earns
+    member ||--o{ orders : places
+    orders ||--|{ order_item : contains
+    product ||--o{ order_item : "sold as"
+    orders ||--o| payment : "pg attempt"
+    orders ||--o{ point_ledger : "USE / REFUND"
+
+    point_account { bigint member_id PK
+                    bigint balance "CHECK >= 0" }
+    point_ledger  { bigint id PK
+                    bigint order_id "UNIQUE(order_id,type)"
+                    varchar type "CHARGE|USE|REFUND"
+                    bigint amount
+                    bigint balance_after }
+    product       { bigint id PK
+                    bigint price
+                    int stock "CHECK >= 0" }
+    orders        { bigint id PK
+                    varchar order_no UK
+                    varchar idempotency_key "UNIQUE(member_id,key)"
+                    varchar request_hash
+                    varchar status "PENDING|PAID|FAILED"
+                    bigint total_amount
+                    bigint point_amount
+                    bigint pg_amount }
+    payment       { bigint id PK
+                    bigint order_id "UNIQUE"
+                    varchar status "APPROVED|DECLINED|CANCELED" }
+```
+(실제 DDL: [schema.sql](schema.sql). 위 관계선은 논리 관계이고 물리 FK 는 두지 않았다.)
+
+## 2. 선택 이유와 대안
+
+| 문제 | 선택 | 대안 | 왜 이걸 골랐나 / 대안의 한계 |
+|---|---|---|---|
+| 재고·포인트 동시 차감 | **조건부 UPDATE** (`set stock = stock - ? where id = ? and stock >= ?`) | 비관적 락(`SELECT … FOR UPDATE`), 낙관적 락(`@Version`), Redis 분산락 | 검사와 차감이 한 문장이라 락 보유 시간이 가장 짧고 코드가 단순하다. 비관적 락은 읽기-검사-쓰기 3단계라 왕복이 늘고, 낙관적 락은 경합이 몰리는 재고에서 재시도 폭증, 분산락은 DB 하나로 해결되는 문제에 인프라를 추가한다. 재고가 "한 행에 몰리는" 핫로우가 되는 것은 한계(아래 §4). |
+| 중복 주문 | **DB 유니크 `(member_id, idempotency_key)`** + 요청 지문 | Redis `SETNX`, 애플리케이션 락 | 최종 판정을 DB 제약에 맡기면 인스턴스가 여러 개여도 성립한다. Redis 는 TTL·장애 시 중복 허용 위험이 있고 DB 와 이중 관리가 된다. 지문을 같이 저장해 "같은 키, 다른 내용"은 422 로 구분한다. |
+| PG 호출과 트랜잭션 | **Tx1 커밋 → PG 호출(트랜잭션 밖) → Tx2 확정/보상** | 하나의 트랜잭션 안에서 PG 호출 후 예외로 롤백 | 단일 트랜잭션은 구현이 쉽지만 PG 응답을 기다리는 동안 재고·포인트 행 락과 커넥션을 쥐고 있어 PG 지연이 곧 전체 장애가 된다. 대신 **보상 로직과 상태 머신**을 직접 책임져야 한다. |
+| 응답 유실(타임아웃) | **PG 취소(망취소) 후 보상** | 타임아웃을 곧바로 실패로 처리 | PG 에는 승인이 남아 있을 수 있다. 취소 없이 보상만 하면 고객은 결제됐는데 주문은 실패하는 "유령 승인"이 생긴다. |
+| 보상 이중 실행 | **상태 전이 CAS** (`update … where status='PENDING'`) + 원장 `(order_id,type)` 유니크 | 서비스 계층 if 검사 | if 검사는 동시 호출 사이에 뚫린다. 영향 행 수로 "내가 전이시켰는가"를 판정하고, 원장 유니크가 이중 환불의 마지막 방어선이다. |
+| 데드락 | **락 순서 고정**: 주문 행 → 상품 행(id 오름차순) → 포인트 계정 행 | 순서 없이 처리 후 데드락 재시도 | 여러 상품 주문 시 상품 id 순으로 처리하면 교차 대기가 생기지 않는다. |
+| 포인트 잔액 | **잔액(결과) + 원장(근거) 동시 기록** | 잔액만 / 원장 합계로만 계산 | 잔액만 있으면 분쟁 때 근거가 없고, 합계만 쓰면 조회가 느리다. `balance_after` 로 시점별 검증이 가능하고 테스트에서 `원장 합 == 잔액` 을 불변식으로 검사한다. |
+| 물리 FK | **미사용**, 유니크·CHECK·애플리케이션 트랜잭션으로 보장 | FK 설정 | FK 가 있으면 보상·이관·배치 시 삭제/적재 순서 제약과 락 전파가 생긴다. 대신 고아 데이터 점검은 별도 쿼리/대사로 한다. 트레이드오프이므로 면접 질문에 대비해 근거를 남겨 둔다. |
+| 테스트 DB | **H2(인메모리)** 기본, MySQL 은 docker-compose | Testcontainers | 로컬에서 Docker 없이 바로 돌도록 H2 를 기본으로 했다. 격리 수준·락 동작이 MySQL 과 다를 수 있어 **MySQL 재측정을 한계로 명시**했다. |
+
+## 3. 상태 머신
+```
+PENDING ──(PG 승인/포인트 전액)──▶ PAID
+   │
+   └──(거절/타임아웃/확정 실패)──▶ FAILED   (재고 복구 + 포인트 환불 + PG 취소)
+```
+PAID, FAILED 는 종단 상태다. 전이는 `OrderRepository.transition` 의 조건부 UPDATE 로만 일어난다.
+
+## 4. 알려진 한계 / 다음 단계
+- **핫로우**: 한 상품 행에 주문이 몰리면 행 락 대기가 쌓인다. 인기 상품은 재고를 N 개 슬롯으로 쪼개거나 큐잉 방식을 고려해야 한다 (미구현).
+- **대사 배치**: 보상까지 실패한 PENDING 주문을 찾아 PG 조회·취소하는 배치가 없다.
+- **PG 웹훅/부분 취소**: 다루지 않았다.
+- **CONCURRENCY NAIVE 모드**: `mall.concurrency-mode=NAIVE` 는 개선 전 재현용이며 운영에서 쓰면 안 된다. 경합 구간을 넓히려고 `naive-delay-ms=3` 을 쓴다는 점을 증거 파일에 같이 남긴다.

@@ -1,0 +1,10 @@
+# baseline-stock-naive
+# time=2026-12-18T09:57:10.767379100Z
+# java=17.0.17 os=Windows 11 amd64 cores=16
+mode=NAIVE (락 없음, 읽기-검사-쓰기), naiveDelayMs=3
+scenario=재고 10개, 50명 동시 주문
+elapsedMs=276
+PAID=50 (정상이라면 10)  → 초과 판매 40건
+stockAfter=9 (성공 건수 기준 정상값 0)
+resultBreakdown={PAID=50}
+totalBalance=450000 (성공 건수 기준 정상값 450000)

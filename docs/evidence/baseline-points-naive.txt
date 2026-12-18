@@ -1,0 +1,10 @@
+# baseline-points-naive
+# time=2026-12-18T09:57:10.983348300Z
+# java=17.0.17 os=Windows 11 amd64 cores=16
+mode=NAIVE (락 없음, 읽기-검사-쓰기), naiveDelayMs=3
+scenario=포인트 10000, 1000짜리 20건 동시 주문
+elapsedMs=50
+PAID=20 (정상이라면 10)
+balanceAfter=8000 (성공 건수 기준 정상값 -10000)
+balanceFromLedger=-10000 (원장 기준)
+lostUpdateAmount=18000 (0보다 크면 차감이 사라진 금액)

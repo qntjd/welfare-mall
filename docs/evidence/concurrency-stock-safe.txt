@@ -1,0 +1,11 @@
+# concurrency-stock-safe
+# time=2026-12-18T10:03:27.332648400Z
+# java=17.0.17 os=Windows 11 amd64 cores=16
+scenario=재고 10개, 50명 동시 주문(각 1개, 포인트 1000)
+elapsedMs=43
+PAID=10 (기대 10)
+OUT_OF_STOCK=40 (기대 40)
+other=0
+stockAfter=0 (기대 0)
+ordersPaidInDb=10
+totalBalance=490000 (기대 490000)

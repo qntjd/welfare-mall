@@ -1,0 +1,8 @@
+# rollback-pg-timeout
+# time=2026-12-18T10:03:29.417572400Z
+# java=17.0.17 os=Windows 11 amd64 cores=16
+scenario=PG 응답 유실(tok_timeout) — PG 에는 승인이 남은 상태에서 타임아웃
+orderStatus=FAILED reason=PG_TIMEOUT
+pgStateAfter=CANCELED (기대 CANCELED)
+stockAfter=5 (기대 5)
+balanceAfter=1000 (기대 1000)
