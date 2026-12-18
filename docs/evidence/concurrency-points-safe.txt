@@ -1,8 +1,8 @@
 # concurrency-points-safe
-# time=2026-12-18T10:03:26.564069700Z
+# time=2026-12-18T11:26:49.236908300Z
 # java=17.0.17 os=Windows 11 amd64 cores=16
 scenario=포인트 10000, 1000짜리 20건 동시 주문(서로 다른 키)
-elapsedMs=88
+elapsedMs=181
 PAID=10 (기대 10)
 INSUFFICIENT_POINT=10 (기대 10)
 balanceAfter=0 (기대 0)

@@ -1,5 +1,5 @@
 # rollback-confirm-failure
-# time=2026-12-18T10:03:28.995509600Z
+# time=2026-12-18T11:26:53.948175100Z
 # java=17.0.17 os=Windows 11 amd64 cores=16
 scenario=PG 승인 성공 후 주문 확정(Tx2) 실패 주입
 orderStatus=FAILED reason=CONFIRM_FAILED

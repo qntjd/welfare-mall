@@ -27,8 +27,8 @@
 | M2 | 포인트 음수/이중 차감 | 0건, 원장 합계 = 잔액 | `ConcurrencyTest` | **달성**: 20건 중 PAID 10, 잔액 0 = 원장 0, 전체 잔액 합 일치 ([원문](docs/evidence/concurrency-points-safe.txt)) |
 | M3 | 중복 주문 | 같은 키 20요청 → 주문 1건 | `IdempotencyTest` | **달성**: 주문 1건, 응답 orderNo 1종, 차감 1회 ([원문](docs/evidence/idempotency-concurrent.txt)) |
 | M4 | 실패 복구율 | PG 거절·타임아웃·확정실패 100% 복구, PENDING 잔존 0 | `PaymentRollbackTest`, `ConfirmFailureTest`, `ConcurrencyTest` | **달성**: 3가지 실패 모두 재고·포인트 복구 + PG 승인 CANCELED, 혼합 40건 후 PENDING 0 ([거절](docs/evidence/rollback-pg-declined.txt) · [타임아웃](docs/evidence/rollback-pg-timeout.txt) · [확정실패](docs/evidence/rollback-confirm-failure.txt) · [혼합](docs/evidence/concurrency-mixed-safe.txt)) |
-| M5 | 개선 전/후 비교 | NAIVE 구현에서 깨짐 재현 → SAFE 에서 0 | `./gradlew baselineTest` vs `test` | **재현 + 해소**: NAIVE 는 재고 10에 50건 성공(초과 판매 40건, 재고는 9로 표시), 포인트 20건 성공(정상 10건), 잔액 8,000 vs 원장 -10,000(불일치 18,000). SAFE 는 모두 0 ([재고](docs/evidence/baseline-stock-naive.txt) · [포인트](docs/evidence/baseline-points-naive.txt)) |
-| M6 | 처리 시간(참고) | 기준 없음, 환경과 함께 기록 | 각 증거 파일의 `elapsedMs` | 재고 50건 42ms · 포인트 20건 76ms · 혼합 40건 191ms · 동일키 20건 47ms (1회 실행) |
+| M5 | 개선 전/후 비교 | NAIVE 구현에서 깨짐 재현 → SAFE 에서 0 | `./gradlew baselineTest` vs `test` | **재현 + 해소**: NAIVE 는 재고 10에 50건 성공(초과 판매 40건, 재고는 9로 표시), 포인트 20건 성공(정상 10건), 잔액 8,000~9,000 vs 원장 -10,000(2회 실행, 불일치 18,000 / 19,000. 값은 실행마다 달라짐) SAFE 는 모두 0 ([재고](docs/evidence/baseline-stock-naive.txt) · [포인트](docs/evidence/baseline-points-naive.txt)) |
+| M6 | 처리 시간(참고) | 기준 없음, 환경과 함께 기록 | 각 증거 파일의 `elapsedMs` | 재고 50건 43→78ms · 포인트 20건 88→181ms · 혼합 40건 190→376ms · 동일키 20건 48→136ms (2회 실행, 1회차→2회차. 실행마다 2~3배 차이) |
 
 > 결과 칸은 **실제로 돌린 뒤에만** 채웁니다. 원문은 [docs/evidence/](docs/evidence/) 에 테스트가 자동 저장합니다.
 
@@ -65,7 +65,7 @@ curl -i -X POST localhost:8080/api/orders -H 'Content-Type: application/json' -H
 - **관찰**: NAIVE 에서 재고는 음수가 되지 않고 9로 남았고 포인트 잔액도 음수가 되지 않았습니다. DB `CHECK(>= 0)` 는 갱신 손실(lost update)이 값을 덮어쓰는 경우를 잡지 못합니다. 원장 합계와 잔액이 어긋난 것으로 비로소 드러났고, 그래서 원장 불변식 검사를 테스트에 넣었습니다.
 - **반복 실행**: `gradlew test --rerun-tasks` 5회 연속 전부 통과 (2026-12-18, 같은 환경). 횟수가 적으므로 "안정적임"이 아니라 "5회 중 실패 없음"으로 읽어야 합니다.
 - **아직 없는 것**: MySQL(InnoDB) 재측정.
-- `elapsedMs` 는 동시 시작부터 전부 끝날 때까지의 시간이며, 인메모리 DB·단일 실행이라 처리량(TPS) 주장에는 쓰지 않습니다.
+- `elapsedMs` 는 동시 시작부터 전부 끝날 때까지의 시간이며, 인메모리 DB·단일 실행이라 처리량(TPS) 주장에는 쓰지 않습니다. 같은 시나리오도 실행마다 2~3배 달라졌습니다.
 
 ## 7. 알려진 한계
 - 보상 트랜잭션까지 실패하면 주문이 `PENDING` 으로 남습니다. 운영이라면 `idx_orders_status_created` 로 장기 PENDING 을 찾아 PG 조회·취소하는 **대사 배치**가 필요합니다 (미구현).

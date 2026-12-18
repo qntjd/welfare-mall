@@ -1,5 +1,5 @@
 # rollback-pg-declined
-# time=2026-12-18T10:03:29.536604500Z
+# time=2026-12-18T11:26:54.937655500Z
 # java=17.0.17 os=Windows 11 amd64 cores=16
 scenario=PG 거절(tok_decline), 포인트 1000 + PG 1000
 orderStatus=FAILED reason=PG_DECLINED:CARD_DECLINED

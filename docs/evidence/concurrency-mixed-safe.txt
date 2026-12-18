@@ -1,8 +1,8 @@
 # concurrency-mixed-safe
-# time=2026-12-18T10:03:27.025042500Z
+# time=2026-12-18T11:26:50.167826600Z
 # java=17.0.17 os=Windows 11 amd64 cores=16
 scenario=40건 동시 주문, 짝수=PG 승인 / 홀수=PG 거절 (포인트 1000 + PG 1000)
-elapsedMs=190
+elapsedMs=376
 PAID=20 (기대 20), FAILED=20 (기대 20)
 stockAfter=80 (기대 80)
 pendingOrders=0 (기대 0)

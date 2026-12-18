@@ -1,9 +1,9 @@
 # idempotency-concurrent
-# time=2026-12-18T10:03:29.156355100Z
+# time=2026-12-18T11:26:54.267362Z
 # java=17.0.17 os=Windows 11 amd64 cores=16
 scenario=같은 Idempotency-Key 동시 20요청
-elapsedMs=48
-distinctResponses=[ORD-29322e09a73f402abda0]
+elapsedMs=136
+distinctResponses=[ORD-1fa366ecf4384b70b38b]
 ordersInDb=1
 balanceAfter=9000 (기대 9000)
 ledgerUseCount=1 (기대 1)
