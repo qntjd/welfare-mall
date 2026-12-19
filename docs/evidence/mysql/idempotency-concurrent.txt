@@ -1,0 +1,10 @@
+# idempotency-concurrent
+# time=2026-12-19T09:29:55.292274900Z
+# java=17.0.17 os=Windows 11 amd64 cores=16
+scenario=같은 Idempotency-Key 동시 20요청
+elapsedMs=161
+distinctResponses=[ORD-caadf4b6b8e34abebd6f]
+ordersInDb=1
+balanceAfter=9000 (기대 9000)
+ledgerUseCount=1 (기대 1)
+stockAfter=99 (기대 99)

@@ -1,0 +1,5 @@
+# fk-orphan-order-item
+# time=2026-12-19T09:35:09.416870200Z
+# java=17.0.17 os=Windows 11 amd64 cores=16
+insert order_item(order_id=999999) -> rejected
+cause=Referential integrity constraint violation: "FK_ITEM_ORDER: PUBLIC.ORDER_ITEM FOREIGN KEY(ORDER_ID) REFERENCES PUBLIC.ORDERS(ID) (CAST(999999 AS BIGINT))"; SQL statement:

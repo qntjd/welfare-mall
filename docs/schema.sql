@@ -1,21 +1,16 @@
--- MySQL 8 기준 설계 DDL (docker-compose 로 컨테이너 초기화 시 자동 적용)
--- 물리 FK 는 두지 않는다: 정합성은 애플리케이션 트랜잭션 + 유니크/CHECK 제약으로 지키고,
--- 대용량 이관·배치 시 FK 로 인한 락/순서 제약을 피한다. (선택 이유는 docs/design.md)
-
 CREATE TABLE member (
     id   BIGINT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(50) NOT NULL
 ) ENGINE = InnoDB;
 
--- 복지포인트 잔액 (결과값). 근거는 point_ledger.
+
 CREATE TABLE point_account (
     member_id BIGINT PRIMARY KEY,
     balance   BIGINT NOT NULL,
     CONSTRAINT ck_point_balance CHECK (balance >= 0)
 ) ENGINE = InnoDB;
 
--- 포인트 원장. (order_id, type) 유니크 → 한 주문에 USE 1회, REFUND 1회만 가능.
--- CHARGE 는 order_id 가 NULL 이고, MySQL 유니크 인덱스는 NULL 중복을 허용한다.
+
 CREATE TABLE point_ledger (
     id            BIGINT AUTO_INCREMENT PRIMARY KEY,
     member_id     BIGINT      NOT NULL,
@@ -36,7 +31,7 @@ CREATE TABLE product (
     CONSTRAINT ck_product_stock CHECK (stock >= 0)
 ) ENGINE = InnoDB;
 
--- 주문. (member_id, idempotency_key) 유니크가 중복 주문의 최종 방어선.
+
 CREATE TABLE orders (
     id              BIGINT AUTO_INCREMENT PRIMARY KEY,
     order_no        VARCHAR(40)  NOT NULL,
@@ -60,11 +55,10 @@ CREATE TABLE order_item (
     order_id   BIGINT NOT NULL,
     product_id BIGINT NOT NULL,
     quantity   INT    NOT NULL,
-    unit_price BIGINT NOT NULL,                  -- 주문 시점 단가 스냅샷
+    unit_price BIGINT NOT NULL,                  
     KEY idx_order_item_order (order_id)
 ) ENGINE = InnoDB;
 
--- PG 결제 시도 기록 (주문당 1건). 포인트 전액 결제 주문은 행이 없다.
 CREATE TABLE payment (
     id          BIGINT AUTO_INCREMENT PRIMARY KEY,
     order_id    BIGINT       NOT NULL,
@@ -76,3 +70,12 @@ CREATE TABLE payment (
     created_at  DATETIME(6)  NOT NULL,
     UNIQUE KEY uk_payment_order (order_id)
 ) ENGINE = InnoDB;
+
+-- 물리 FK. ON DELETE RESTRICT : 자식 행이 있는 부모 행은 지울 수 없다.
+ALTER TABLE point_account ADD CONSTRAINT fk_account_member  FOREIGN KEY (member_id)  REFERENCES member (id)  ON DELETE RESTRICT;
+ALTER TABLE point_ledger  ADD CONSTRAINT fk_ledger_member   FOREIGN KEY (member_id)  REFERENCES member (id)  ON DELETE RESTRICT;
+ALTER TABLE point_ledger  ADD CONSTRAINT fk_ledger_order    FOREIGN KEY (order_id)   REFERENCES orders (id)  ON DELETE RESTRICT;
+ALTER TABLE orders        ADD CONSTRAINT fk_orders_member   FOREIGN KEY (member_id)  REFERENCES member (id)  ON DELETE RESTRICT;
+ALTER TABLE order_item    ADD CONSTRAINT fk_item_order      FOREIGN KEY (order_id)   REFERENCES orders (id)  ON DELETE RESTRICT;
+ALTER TABLE order_item    ADD CONSTRAINT fk_item_product    FOREIGN KEY (product_id) REFERENCES product (id) ON DELETE RESTRICT;
+ALTER TABLE payment       ADD CONSTRAINT fk_payment_order   FOREIGN KEY (order_id)   REFERENCES orders (id)  ON DELETE RESTRICT;

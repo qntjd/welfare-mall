@@ -1,4 +1,3 @@
-# docker compose up -d 후: ./gradlew bootRun --args='--spring.profiles.active=mysql,demo'
 spring:
   datasource:
     url: jdbc:mysql://localhost:3306/mall?serverTimezone=Asia/Seoul&characterEncoding=UTF-8
@@ -8,4 +7,8 @@ spring:
       maximum-pool-size: 30
   jpa:
     hibernate:
-      ddl-auto: none        # 스키마는 docs/schema.sql 이 컨테이너 초기화 시 적용된다
+      ddl-auto: none        # 스키마는 docs/schema.sql 이 컨테이너 초기화 시 적용
+    defer-datasource-initialization: false
+  sql:
+    init:
+      mode: never           # FK 는 docs/schema.sql 

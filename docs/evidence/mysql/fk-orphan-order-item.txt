@@ -1,0 +1,5 @@
+# fk-orphan-order-item
+# time=2026-12-19T09:29:54.228519700Z
+# java=17.0.17 os=Windows 11 amd64 cores=16
+insert order_item(order_id=999999) -> rejected
+cause=Cannot add or update a child row: a foreign key constraint fails (`mall`.`order_item`, CONSTRAINT `fk_item_order` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE RESTRICT)

@@ -1,0 +1,5 @@
+# fk-delete-parent-with-child
+# time=2026-12-19T09:29:54.517245400Z
+# java=17.0.17 os=Windows 11 amd64 cores=16
+delete orders(id=553) -> rejected
+cause=Cannot delete or update a parent row: a foreign key constraint fails (`mall`.`order_item`, CONSTRAINT `fk_item_order` FOREIGN KEY (`order_id`) REFERENCES `orders` (`id`) ON DELETE RESTRICT)

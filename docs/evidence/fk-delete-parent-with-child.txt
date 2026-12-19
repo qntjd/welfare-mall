@@ -1,0 +1,5 @@
+# fk-delete-parent-with-child
+# time=2026-12-19T09:35:09.543676900Z
+# java=17.0.17 os=Windows 11 amd64 cores=16
+delete orders(id=111) -> rejected
+cause=Referential integrity constraint violation: "FK_LEDGER_ORDER: PUBLIC.POINT_LEDGER FOREIGN KEY(ORDER_ID) REFERENCES PUBLIC.ORDERS(ID) (CAST(111 AS BIGINT))"; SQL statement:
