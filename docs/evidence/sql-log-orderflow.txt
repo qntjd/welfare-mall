@@ -1,145 +1,4 @@
-﻿Initialized native services in: C:\Users\quiop\.gradle\native
-Initialized jansi services in: C:\Users\quiop\.gradle\native
-Found daemon DaemonInfo{pid=29728, address=[5b39ec89-a5e2-42ef-a5d6-b158d3bd8574 port:62042, addresses:[/127.0.0.1]], state=Idle, lastBusy=1796290908653, context=DefaultDaemonContext[uid=6a7068ac-8e1a-4a96-835a-6f2345e3bd65,javaHome=C:\Users\quiop\.vscode\extensions\redhat.java-1.58.0-win32-x64\jre\25.0.4.1-win32-x86_64,javaVersion=25,javaVendor=Eclipse Adoptium,daemonRegistryDir=C:\Users\quiop\.gradle\daemon,pid=29728,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=384m,-XX:+HeapDumpOnOutOfMemoryError,-Xms256m,-Xmx512m,-Dfile.encoding=UTF-8,-Duser.country=KR,-Duser.language=ko,-Duser.variant]} however its context does not match the desired criteria.
-JVM is incompatible.
-Wanted: DaemonRequestContext{jvmCriteria=C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot (no JDK specified, using current Java home), daemonOpts=[-XX:MaxMetaspaceSize=384m, -XX:+HeapDumpOnOutOfMemoryError, -Xms256m, -Xmx512m, -Dfile.encoding=x-windows-949, -Duser.country=KR, -Duser.language=ko, -Duser.variant], applyInstrumentationAgent=true, nativeServicesMode=ENABLED, priority=NORMAL}
-Actual: DefaultDaemonContext[uid=6a7068ac-8e1a-4a96-835a-6f2345e3bd65,javaHome=C:\Users\quiop\.vscode\extensions\redhat.java-1.58.0-win32-x64\jre\25.0.4.1-win32-x86_64,javaVersion=25,javaVendor=Eclipse Adoptium,daemonRegistryDir=C:\Users\quiop\.gradle\daemon,pid=29728,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=384m,-XX:+HeapDumpOnOutOfMemoryError,-Xms256m,-Xmx512m,-Dfile.encoding=UTF-8,-Duser.country=KR,-Duser.language=ko,-Duser.variant]
-
-  Looking for a different daemon...
-Found daemon DaemonInfo{pid=41660, address=[bdae9009-ac58-418e-b192-365d11e41743 port:62047, addresses:[/127.0.0.1]], state=Idle, lastBusy=1796290913347, context=DefaultDaemonContext[uid=aecd738e-1a09-4c3b-bd22-548531cea888,javaHome=C:\Program Files\Eclipse Adoptium\jdk-21.0.12.101-hotspot,javaVersion=21,javaVendor=Eclipse Adoptium,daemonRegistryDir=C:\Users\quiop\.gradle\daemon,pid=41660,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=384m,-XX:+HeapDumpOnOutOfMemoryError,-Xms256m,-Xmx512m,-Dfile.encoding=UTF-8,-Duser.country=KR,-Duser.language=ko,-Duser.variant]} however its context does not match the desired criteria.
-JVM is incompatible.
-Wanted: DaemonRequestContext{jvmCriteria=C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot (no JDK specified, using current Java home), daemonOpts=[-XX:MaxMetaspaceSize=384m, -XX:+HeapDumpOnOutOfMemoryError, -Xms256m, -Xmx512m, -Dfile.encoding=x-windows-949, -Duser.country=KR, -Duser.language=ko, -Duser.variant], applyInstrumentationAgent=true, nativeServicesMode=ENABLED, priority=NORMAL}
-Actual: DefaultDaemonContext[uid=aecd738e-1a09-4c3b-bd22-548531cea888,javaHome=C:\Program Files\Eclipse Adoptium\jdk-21.0.12.101-hotspot,javaVersion=21,javaVendor=Eclipse Adoptium,daemonRegistryDir=C:\Users\quiop\.gradle\daemon,pid=41660,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=384m,-XX:+HeapDumpOnOutOfMemoryError,-Xms256m,-Xmx512m,-Dfile.encoding=UTF-8,-Duser.country=KR,-Duser.language=ko,-Duser.variant]
-
-  Looking for a different daemon...
-Found daemon DaemonInfo{pid=39068, address=[3f0e6cd6-e853-4835-a7df-2a47a493a40f port:59769, addresses:[/127.0.0.1]], state=Idle, lastBusy=1797588518007, context=DefaultDaemonContext[uid=eb1b3077-887b-4559-8904-78136c6089a9,javaHome=C:\Users\quiop\.vscode\extensions\redhat.java-1.59.0-win32-x64\jre\25.0.5.1-win32-x86_64,javaVersion=25,javaVendor=Eclipse Adoptium,daemonRegistryDir=C:\Users\quiop\.gradle\daemon,pid=39068,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=384m,-XX:+HeapDumpOnOutOfMemoryError,-Xms256m,-Xmx512m,-Dfile.encoding=UTF-8,-Duser.country=KR,-Duser.language=ko,-Duser.variant]} however its context does not match the desired criteria.
-JVM is incompatible.
-Wanted: DaemonRequestContext{jvmCriteria=C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot (no JDK specified, using current Java home), daemonOpts=[-XX:MaxMetaspaceSize=384m, -XX:+HeapDumpOnOutOfMemoryError, -Xms256m, -Xmx512m, -Dfile.encoding=x-windows-949, -Duser.country=KR, -Duser.language=ko, -Duser.variant], applyInstrumentationAgent=true, nativeServicesMode=ENABLED, priority=NORMAL}
-Actual: DefaultDaemonContext[uid=eb1b3077-887b-4559-8904-78136c6089a9,javaHome=C:\Users\quiop\.vscode\extensions\redhat.java-1.59.0-win32-x64\jre\25.0.5.1-win32-x86_64,javaVersion=25,javaVendor=Eclipse Adoptium,daemonRegistryDir=C:\Users\quiop\.gradle\daemon,pid=39068,idleTimeout=10800000,priority=NORMAL,applyInstrumentationAgent=true,nativeServicesMode=ENABLED,daemonOpts=-XX:MaxMetaspaceSize=384m,-XX:+HeapDumpOnOutOfMemoryError,-Xms256m,-Xmx512m,-Dfile.encoding=UTF-8,-Duser.country=KR,-Duser.language=ko,-Duser.variant]
-
-  Looking for a different daemon...
-The client will now receive all logging from the daemon (pid: 25184). The daemon log file: C:\Users\quiop\.gradle\daemon\8.14.3\daemon-25184.out.log
-Starting 9th build in daemon [uptime: 28 mins 21.325 secs, performance: 100%, GC rate: 0.00/s, heap usage: 0% of 512 MiB, non-heap usage: 19% of 384 MiB]
-Using 16 worker leases.
-Now considering [C:\Users\quiop\Downloads\welfare-mall\welfare-mall] as hierarchies to watch
-Watching the file system is configured to be enabled if available
-File system watching is active
-Starting Build
-Settings evaluated using settings file 'C:\Users\quiop\Downloads\welfare-mall\welfare-mall\settings.gradle'.
-Projects loaded. Root project using build file 'C:\Users\quiop\Downloads\welfare-mall\welfare-mall\build.gradle'.
-Included projects: [root project 'welfare-mall']
-
-> Configure project :
-Evaluating root project 'welfare-mall' using build file 'C:\Users\quiop\Downloads\welfare-mall\welfare-mall\build.gradle'.
-Resolved plugin [id: 'java']
-Resolved plugin [id: 'org.springframework.boot', version: '3.5.0']
-Resolved plugin [id: 'io.spring.dependency-management', version: '1.1.7']
-Invalidating in-memory cache of C:\Users\quiop\.gradle\caches\journal-1\file-access.bin
-Invalidating in-memory cache of C:\Users\quiop\.gradle\caches\8.14.3\fileHashes\fileHashes.bin
-Invalidating in-memory cache of C:\Users\quiop\.gradle\caches\8.14.3\fileHashes\resourceHashesCache.bin
-Applying dependency management to configuration 'annotationProcessor' in project 'welfare-mall'
-Applying dependency management to configuration 'apiElements' in project 'welfare-mall'
-Applying dependency management to configuration 'archives' in project 'welfare-mall'
-Applying dependency management to configuration 'bootArchives' in project 'welfare-mall'
-Applying dependency management to configuration 'compileClasspath' in project 'welfare-mall'
-Applying dependency management to configuration 'compileOnly' in project 'welfare-mall'
-Applying dependency management to configuration 'default' in project 'welfare-mall'
-Applying dependency management to configuration 'developmentOnly' in project 'welfare-mall'
-Applying dependency management to configuration 'implementation' in project 'welfare-mall'
-Applying dependency management to configuration 'mainSourceElements' in project 'welfare-mall'
-Applying dependency management to configuration 'productionRuntimeClasspath' in project 'welfare-mall'
-Applying dependency management to configuration 'runtimeClasspath' in project 'welfare-mall'
-Applying dependency management to configuration 'runtimeElements' in project 'welfare-mall'
-Applying dependency management to configuration 'runtimeOnly' in project 'welfare-mall'
-Applying dependency management to configuration 'testAndDevelopmentOnly' in project 'welfare-mall'
-Applying dependency management to configuration 'testAnnotationProcessor' in project 'welfare-mall'
-Applying dependency management to configuration 'testCompileClasspath' in project 'welfare-mall'
-Applying dependency management to configuration 'testCompileOnly' in project 'welfare-mall'
-Applying dependency management to configuration 'testImplementation' in project 'welfare-mall'
-Applying dependency management to configuration 'testResultsElementsForTest' in project 'welfare-mall'
-Applying dependency management to configuration 'testRuntimeClasspath' in project 'welfare-mall'
-Applying dependency management to configuration 'testRuntimeOnly' in project 'welfare-mall'
-All projects evaluated.
-Task name matched 'test'
-Selected primary task 'test' from project :
-Resolving global dependency management for project 'welfare-mall'
-Excluding [com.google.protobuf:protobuf-java]
-Excluding []
-Excluding []
-Excluding []
-Excluding []
-Excluding []
-Tasks to be executed: [task ':compileJava', task ':processResources', task ':classes', task ':compileTestJava', task ':processTestResources', task ':testClasses', task ':test']
-Tasks that were excluded: []
-Resolve mutations for :compileJava (Thread[Execution worker,5,main]) started.
-:compileJava (Thread[Execution worker,5,main]) started.
-
-> Task :compileJava
-Custom actions are attached to task ':compileJava'.
-Caching disabled for task ':compileJava' because:
-  Build cache is disabled
-Task ':compileJava' is not up-to-date because:
-  Executed with '--rerun-tasks'.
-The input changes require a full rebuild for incremental task ':compileJava'.
-Compilation mode: in-process compilation
-Full recompilation is required because no incremental change information is available. This is usually caused by clean builds or changing compiler arguments.
-Compiling with toolchain 'C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot'.
-Compiling with JDK Java compiler API.
-Class dependency analysis for incremental compilation took 0.085 secs.
-Created classpath snapshot for incremental compilation in 0.04 secs.
-Resolve mutations for :processResources (Thread[Execution worker,5,main]) started.
-:processResources (Thread[Execution worker,5,main]) started.
-
-> Task :processResources
-Caching disabled for task ':processResources' because:
-  Build cache is disabled
-  Not worth caching
-Task ':processResources' is not up-to-date because:
-  Executed with '--rerun-tasks'.
-Resolve mutations for :classes (Thread[Execution worker,5,main]) started.
-:classes (Thread[Execution worker,5,main]) started.
-
-> Task :classes
-Skipping task ':classes' as it has no actions.
-Resolve mutations for :compileTestJava (Thread[Execution worker,5,main]) started.
-:compileTestJava (Thread[Execution worker,5,main]) started.
-
-> Task :compileTestJava
-Custom actions are attached to task ':compileTestJava'.
-Caching disabled for task ':compileTestJava' because:
-  Build cache is disabled
-Task ':compileTestJava' is not up-to-date because:
-  Executed with '--rerun-tasks'.
-The input changes require a full rebuild for incremental task ':compileTestJava'.
-Compilation mode: in-process compilation
-Full recompilation is required because no incremental change information is available. This is usually caused by clean builds or changing compiler arguments.
-Compiling with toolchain 'C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot'.
-Compiling with JDK Java compiler API.
-Class dependency analysis for incremental compilation took 0.039 secs.
-Created classpath snapshot for incremental compilation in 0.066 secs.
-Resolve mutations for :processTestResources (Thread[Execution worker,5,main]) started.
-:processTestResources (Thread[Execution worker,5,main]) started.
-
-> Task :processTestResources NO-SOURCE
-Skipping task ':processTestResources' as it has no source files and no previous output files.
-Resolve mutations for :testClasses (Thread[Execution worker,5,main]) started.
-:testClasses (Thread[Execution worker,5,main]) started.
-
-> Task :testClasses
-Skipping task ':testClasses' as it has no actions.
-Resolve mutations for :test (Thread[Execution worker,5,main]) started.
-:test (Thread[Execution worker,5,main]) started.
-Gradle Test Executor 9 started executing tests.
-
-> Task :test
-Caching disabled for task ':test' because:
-  Build cache is disabled
-Task ':test' is not up-to-date because:
-  Executed with '--rerun-tasks'.
-Starting process 'Gradle Test Executor 9'. Working directory: C:\Users\quiop\Downloads\welfare-mall\welfare-mall Command: C:\Program Files\Eclipse Adoptium\jdk-17.0.17.10-hotspot\bin\java.exe -Dorg.gradle.internal.worker.tmpdir=C:\Users\quiop\Downloads\welfare-mall\welfare-mall\build\tmp\test\work @C:\Users\quiop\.gradle\.tmp\gradle-worker-classpath6569343680258623571txt -Xmx512m -Dfile.encoding=x-windows-949 -Duser.country=KR -Duser.language=ko -Duser.variant -ea worker.org.gradle.process.internal.worker.GradleWorkerMain 'Gradle Test Executor 9'
-Successfully started process 'Gradle Test Executor 9'
-
-OrderFlowTest STANDARD_OUT
+﻿OrderFlowTest STANDARD_OUT
     19:22:43.127 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils -- Could not detect default configuration classes for test class [com.example.mall.OrderFlowTest]: OrderFlowTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
     19:22:43.288 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper -- Found @SpringBootConfiguration com.example.mall.MallApplication for test class com.example.mall.OrderFlowTest
 
@@ -152,7 +11,7 @@ OrderFlowTest STANDARD_OUT
 
      :: Spring Boot ::                (v3.5.0)
 
-    2026-12-18T19:22:43.870+09:00  INFO 37672 --- [    Test worker] com.example.mall.OrderFlowTest           : Starting OrderFlowTest using Java 17.0.17 with PID 37672 (started by quiop in C:\Users\quiop\Downloads\welfare-mall\welfare-mall)
+    2026-12-18T19:22:43.870+09:00  INFO 37672 --- [    Test worker] com.example.mall.OrderFlowTest           : Starting OrderFlowTest using Java 17.0.17 with PID 37672 (started by <user> in C:\Users\<user>\Downloads\welfare-mall\welfare-mall)
     2026-12-18T19:22:43.872+09:00  INFO 37672 --- [    Test worker] com.example.mall.OrderFlowTest           : No active profile set, falling back to 1 default profile: "default"
     2026-12-18T19:22:44.741+09:00  INFO 37672 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Bootstrapping Spring Data JPA repositories in DEFAULT mode.
     2026-12-18T19:22:44.846+09:00  INFO 37672 --- [    Test worker] .s.d.r.c.RepositoryConfigurationDelegate : Finished Spring Data repository scanning in 91 ms. Found 7 JPA repository interfaces.
@@ -1142,11 +1001,11 @@ Hibernate:
 2026-12-18T19:23:03.148+09:00  INFO 37672 --- [ionShutdownHook] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Shutdown completed.
 
 > Task :test
-Finished generating test XML results (0.045 secs) into: C:\Users\quiop\Downloads\welfare-mall\welfare-mall\build\test-results\test
+Finished generating test XML results (0.045 secs) into: C:\Users\<user>\Downloads\welfare-mall\welfare-mall\build\test-results\test
 Generating HTML test report...
-Finished generating test html results (0.063 secs) into: C:\Users\quiop\Downloads\welfare-mall\welfare-mall\build\reports\tests\test
+Finished generating test html results (0.063 secs) into: C:\Users\<user>\Downloads\welfare-mall\welfare-mall\build\reports\tests\test
 
-[Incubating] Problems report is available at: file:///C:/Users/quiop/Downloads/welfare-mall/welfare-mall/build/reports/problems/problems-report.html
+[Incubating] Problems report is available at: file:///C:/Users/<user>/Downloads/welfare-mall/welfare-mall/build/reports/problems/problems-report.html
 
 Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
 
@@ -1156,4 +1015,4 @@ For more on this, please refer to https://docs.gradle.org/8.14.3/userguide/comma
 
 BUILD SUCCESSFUL in 30s
 4 actionable tasks: 4 executed
-Watched directory hierarchies: [C:\Users\quiop\Downloads\welfare-mall\welfare-mall]
+Watched directory hierarchies: [C:\Users\<user>\Downloads\welfare-mall\welfare-mall]
