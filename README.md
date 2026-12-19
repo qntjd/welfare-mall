@@ -6,7 +6,7 @@
 | 항목 | 내용 |
 |---|---|
 | 기간 | 2026-12-18 ~ 12-24 (7일 이내, 1인) |
-| 역할 | 설계·구현·테스트·문서 전부 (AI 활용 내역은 [docs/ai-usage.md](docs/ai-usage.md)) |
+| 역할 | 설계 판단, 테스트 실행·검증, 실패 원인 분석, 문서화는 직접 수행. 초안 코드는 Claude 로 작성 (제안·검증·수정 내역은 [docs/ai-usage.md](docs/ai-usage.md)) |
 | 스택 | Java 17, Spring Boot 3.5, Spring Data JPA, Gradle, H2(테스트) / MySQL 8(선택) |
 | 규모 | 엔티티 7개, API 6개, 테스트 클래스 7개 |
 
