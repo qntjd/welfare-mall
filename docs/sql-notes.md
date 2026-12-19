@@ -1,9 +1,4 @@
 # SQL 노트 
-
-<<<<<<< HEAD
-=======
-
->>>>>>> 8697159ee324df72c73bf5af5e90478e4da71d31
 ## 1. 핵심 SQL 4개
 
 ### (1) 재고 조건부 차감 — 검사와 차감을 한 문장으로
@@ -12,7 +7,7 @@ UPDATE product SET stock = stock - :qty WHERE id = :id AND stock >= :qty;
 -- 영향 행 1 = 성공, 0 = 재고 부족 (애플리케이션은 영향 행 수만 본다)
 ```
 ### (2) 포인트 조건부 차감
-```sql
+```sqlgit add docs\sql-notes.md
 UPDATE point_account SET balance = balance - :amount WHERE member_id = :memberId AND balance >= :amount;
 ```
 ### (3) 주문 상태 전이 (CAS) — 보상·확정이 두 번 실행되지 않게
