@@ -58,6 +58,13 @@ curl -i -X POST localhost:8080/api/orders -H 'Content-Type: application/json' -H
 # paymentToken: tok_success(승인) | tok_decline(거절) | tok_timeout(응답 유실)
 ```
 
+Windows PowerShell:
+```powershell
+$body = '{"memberId":1,"items":[{"productId":1,"quantity":2}],"usePoint":5000,"paymentToken":"tok_success"}'
+Invoke-WebRequest -UseBasicParsing -Method Post -Uri http://localhost:8080/api/orders -ContentType "application/json" -Headers @{"Idempotency-Key"="demo-1"} -Body $body | Select-Object StatusCode, Content
+```
+첫 호출은 `201 PAID`, 같은 `Idempotency-Key` 로 다시 호출하면 `200` 과 같은 주문번호가 돌아오고 재고는 한 번만 줄어듭니다.
+
 ## 6. 결과 요약
 - **측정 환경**: Windows 11 amd64, Java 17.0.17, 16 코어, H2 인메모리, 2026-12-18, **각 시나리오 1회 실행(증거 파일 기준), 전체 테스트는 5회 반복 통과**
 - SAFE 구현에서 M1~M4 기준을 모두 충족했습니다. 원문은 [docs/evidence/](docs/evidence/) 에 있습니다.
