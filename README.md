@@ -8,7 +8,7 @@
 | 기간 | 2026-12-18 ~ 12-24 (7일 이내, 1인) |
 | 역할 | 설계 판단, 테스트 실행·검증, 실패 원인 분석, 문서화는 직접 수행. 초안 코드는 Claude 로 작성 (제안·검증·수정 내역은 [docs/ai-usage.md](docs/ai-usage.md)) |
 | 스택 | Java 17, Spring Boot 3.5, Spring Data JPA, Gradle, H2(기본 테스트) · MySQL 8.4(docker-compose, 프로필 `mysql`) |
-| 규모 | 엔티티 7개, API 6개, 테스트 클래스 8개 |
+| 규모 | 엔티티 7개, API 6개, 테스트 클래스 9개 |
 
 ## 1. 목표
 1. 재고·포인트가 **동시 주문에서도 음수가 되거나 초과 판매되지 않는다.**
@@ -16,7 +16,7 @@
 3. **PG 결제가 실패·타임아웃돼도** 재고·포인트가 원래대로 복구되고, PG에 승인이 남지 않는다.
 
 ## 2. 범위
-- **In**: 상품 조회, 포인트 충전/조회/원장, 주문(포인트·PG 혼합결제), 멱등키, 모의 PG(승인/거절/응답유실), 실패 보상, 동시성 테스트
+- **In**: 상품 조회, 포인트 충전/조회/원장, 주문(포인트·PG 혼합결제), 멱등키, 모의 PG(승인/거절/응답유실), 실패 보상, 오래된 PENDING 복구 배치, 동시성 테스트
 - **Out**: 로그인/권한, 장바구니, 배송, 쿠폰, 화면(UI), 실제 PG 계약 연동, 부분 취소, Redis/MQ
 - 모의 PG는 **연동 경계(`PaymentGateway`)와 실패 처리 로직**을 검증하기 위한 대역입니다. 실제 PG 샌드박스 연동은 구현체 1개 추가로 확장하도록 분리해 두었습니다.
 
@@ -29,6 +29,7 @@
 | M4 | 실패 복구율 | PG 거절·타임아웃·확정실패 100% 복구, PENDING 잔존 0 | `PaymentRollbackTest`, `ConfirmFailureTest`, `ConcurrencyTest` | **달성**: 3가지 실패 모두 재고·포인트 복구 + PG 승인 CANCELED, 혼합 40건 후 PENDING 0 ([거절](docs/evidence/rollback-pg-declined.txt) · [타임아웃](docs/evidence/rollback-pg-timeout.txt) · [확정실패](docs/evidence/rollback-confirm-failure.txt) · [혼합](docs/evidence/concurrency-mixed-safe.txt)) |
 | M5 | 개선 전/후 비교 | NAIVE 구현에서 깨짐 재현 → SAFE 에서 0 | `./gradlew baselineTest` vs `test` | **재현 + 해소**: NAIVE 는 재고 10에 50건 성공(초과 판매 40건, 재고는 9로 표시), 포인트 20건 성공(정상 10건), 잔액 8,000~9,000 vs 원장 -10,000(2회 실행, 불일치 18,000 / 19,000. 값은 실행마다 달라짐) SAFE 는 모두 0 ([재고](docs/evidence/baseline-stock-naive.txt) · [포인트](docs/evidence/baseline-points-naive.txt)) |
 | M6 | 처리 시간(참고) | 기준 없음, 환경과 함께 기록 | 각 증거 파일의 `elapsedMs` | 재고 50건 43→78ms · 포인트 20건 88→181ms · 혼합 40건 190→376ms · 동일키 20건 48→136ms (2회 실행, 1회차→2회차. 실행마다 2~3배 차이) |
+| M7 | PENDING 복구 (추가, 12-23) | 오래된 PENDING 20건 동시 복구 → 주문당 1회 복구, PENDING 잔존 0 | `PendingRecoveryTest` | **달성**: 20건 모두 FAILED, PENDING 0, 재고 100, 환불 원장 20행, PG 취소 10건·결제 기록 10행 ([H2](docs/evidence/recovery-pending-concurrent.txt) · [MySQL](docs/evidence/mysql/recovery-pending-concurrent.txt)) |
 
 > 결과 칸은 **실제로 돌린 뒤에만** 채웁니다. 원문은 [docs/evidence/](docs/evidence/) 에 테스트가 자동 저장합니다.
 
@@ -40,7 +41,8 @@ POST /api/orders (Idempotency-Key)
  ├─ 성공 → Tx2 confirmPaid : PENDING → PAID, 결제 기록
  └─ 실패/타임아웃/확정실패 → (PG 취소) → Tx2 compensate : PENDING → FAILED, 재고 복구, 포인트 환불
 ```
-핵심 장치: 조건부 UPDATE(`stock >= qty`) · `(member_id, idempotency_key)` 유니크 · `(order_id, type)` 원장 유니크 · 상태 전이 CAS(`PENDING→…`) · 락 순서 고정 · DB CHECK.
+핵심 장치: 조건부 UPDATE(`stock >= qty`) · `(member_id, idempotency_key)` 유니크 · `(order_id, type)` 원장 유니크 · 상태 전이 CAS(`PENDING→…`) · 락 순서 고정 · DB CHECK · 물리 FK 7개(`ON DELETE RESTRICT`).
+오래 `PENDING` 으로 남은 주문(보상 실패·프로세스 중단)은 복구 배치가 PG 승인 조회 → 취소 → 보상으로 정리합니다 (스케줄러는 기본 꺼짐, §7).
 설계 근거와 대안 비교는 [docs/design.md](docs/design.md), 스키마는 [docs/schema.sql](docs/schema.sql).
 
 ## 5. 실행
@@ -71,14 +73,13 @@ Invoke-WebRequest -UseBasicParsing -Method Post -Uri http://localhost:8080/api/o
 - **개선 전(NAIVE) 비교**: 락 없는 구현에서는 같은 시나리오가 깨졌습니다. 이 테스트가 버그를 실제로 잡아낸다는 근거입니다. 다만 읽기와 쓰기 사이에 3ms 지연(`naive-delay-ms=3`)을 넣어 경합 구간을 넓힌 상태이며, 실제 서비스에서 같은 비율로 깨진다는 뜻은 아닙니다.
 - **관찰**: NAIVE 에서 재고는 음수가 되지 않고 9로 남았고 포인트 잔액도 음수가 되지 않았습니다. DB `CHECK(>= 0)` 는 갱신 손실(lost update)이 값을 덮어쓰는 경우를 잡지 못합니다. 원장 합계와 잔액이 어긋난 것으로 비로소 드러났고, 그래서 원장 불변식 검사를 테스트에 넣었습니다.
 - **반복 실행**: `gradlew test --rerun-tasks` 5회 연속 전부 통과 (2026-12-18, 같은 환경). 횟수가 적으므로 "안정적임"이 아니라 "5회 중 실패 없음"으로 읽어야 합니다.
-- **MySQL 확인**: M1~M4 를 MySQL 8.4.13 에서도 확인했습니다. FK 7개를 건 상태로 전체 테스트 21개를 4회 실행해 모두 통과했고, 테스트 결과와 InnoDB 상태에서 데드락 기록은 없었습니다 
+- **MySQL 확인**: M1~M4 를 MySQL 8.4.13 에서도 확인했습니다. FK 7개를 건 상태로 전체 테스트를 반복 실행해(21개 4회, 복구 배치 추가 후 29개 3회) 모두 통과했고, 테스트 결과와 InnoDB 상태에서 데드락 기록은 없었습니다 ([원문](docs/evidence/mysql/)). 반복 횟수가 적고 실행 시간은 성능 수치로 쓰지 않습니다.
 - `elapsedMs` 는 동시 시작부터 전부 끝날 때까지의 시간이며, 인메모리 DB·단일 실행이라 처리량(TPS) 주장에는 쓰지 않습니다. 같은 시나리오도 실행마다 2~3배 달라졌습니다.
 
 ## 7. 알려진 한계
-- 보상 트랜잭션까지 실패하면 주문이 `PENDING` 으로 남습니다. 운영이라면 `idx_orders_status_created` 로 장기 PENDING 을 찾아 PG 조회·취소하는 **대사 배치**가 필요합니다 (미구현).
+- **PENDING 복구 배치(구현, 스케줄러는 기본 꺼짐)**: 보상까지 실패하거나 프로세스가 중단돼 오래(기본 10분 이상) `PENDING` 으로 남은 주문을 (status, created_at) 조건으로 찾아 PG 승인 조회 → 취소 → 보상으로 정리합니다 (인덱스 `idx_orders_status_created` 가 있으나 실행 계획은 확인하지 않았습니다). PG 취소가 실패하면 주문을 `PENDING` 으로 남겨 다음 실행에서 다시 시도하고, 여러 번·동시에 실행해도 주문당 한 번만 복구됩니다 (`PendingRecoveryTest` 8개, H2·MySQL 8.4.13 통과). 한계: PG 는 mock 이라 승인 조회 API 의 실제 응답·지연은 검증하지 못했고, `@Scheduled` 연결(`mall.recovery.enabled=true`)은 자동 테스트하지 않았습니다(복구 로직만 테스트). 승인이 살아 있는 오래된 주문은 확정하지 않고 취소 + 보상하는 정책을 택했으며(확정은 비즈니스 결정), 주기·기준 시간 튜닝과 알림은 하지 않았습니다.
 - 모의 PG 이므로 실제 PG의 웹훅·부분취소·중복 승인 응답은 다루지 않습니다.
-- 동시성 수치는 H2(인메모리) 기준입니다.
-- - 동시성 기본 수치는 H2(인메모리) 기준이고, MySQL 8.4.13 에서도 같은 테스트가 통과했습니다 (`docs/evidence/mysql/`).
+- 동시성 기본 수치는 H2(인메모리) 기준입니다. MySQL 8.4.13 에서도 같은 테스트가 통과했지만 (`docs/evidence/mysql/`) NAIVE 기준선은 H2 에서만 측정했고 반복 횟수가 적습니다.
 - 단일 인스턴스 가정입니다. 멱등키·재고·포인트 정합성은 DB 제약에 의존하므로 다중 인스턴스에서도 성립하지만 별도 검증하지 않았습니다.
 
 ## 8. 문서

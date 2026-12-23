@@ -1,0 +1,11 @@
+# recovery-pending-concurrent
+# time=2026-12-23T10:32:03.233200200Z
+# java=17.0.17 os=Windows 11 amd64 cores=16
+scenario=오래된 PENDING 20건(절반은 PG 승인 잔존)을 복구 배치 4개가 동시에 실행
+elapsedMs=117
+ordersFailed=20 (기대 20)
+ordersPending=0 (기대 0)
+stockAfter=100 (기대 100)
+refundLedgerRows=20 (기대 20)
+pgCanceled=10 (기대 10)
+paymentRows=10 (기대 10)

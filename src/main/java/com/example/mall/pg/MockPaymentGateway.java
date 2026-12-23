@@ -7,7 +7,16 @@ import java.util.concurrent.ConcurrentHashMap;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
-
+/**
+ * 테스트용 모의 PG. paymentToken 으로 시나리오를 고른다.
+ * <ul>
+ *   <li>tok_success : 승인</li>
+ *   <li>tok_decline : 거절 (PgDeclinedException)</li>
+ *   <li>tok_timeout : PG 쪽은 승인했지만 응답이 유실됨 (PgTimeoutException) → 취소하지 않으면 "유령 승인"이 남는다</li>
+ *   <li>그 외 : 유효하지 않은 토큰으로 거절</li>
+ * </ul>
+ * 실제 PG 연동이 아니라 "연동 경계와 실패 처리 로직"을 검증하기 위한 대역이다.
+ */
 @Component
 public class MockPaymentGateway implements PaymentGateway {
 
@@ -43,6 +52,15 @@ public class MockPaymentGateway implements PaymentGateway {
     @Override
     public void cancel(String orderNo) {
         transactions.computeIfPresent(orderNo, (k, v) -> State.CANCELED);
+    }
+
+    @Override
+    public PgState inquire(String orderNo) {
+        State state = transactions.get(orderNo);
+        if (state == null) {
+            return PgState.NOT_FOUND;
+        }
+        return state == State.APPROVED ? PgState.APPROVED : PgState.CANCELED;
     }
 
     /** 테스트 검증용: PG 쪽에 남은 상태 */

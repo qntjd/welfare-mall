@@ -8,11 +8,12 @@
 | 멱등성 | 유니크 키 + 요청 지문 | `IdempotencyTest`, 실제 HTTP 호출 | 동시 20요청 → 주문 1건. 실제 호출에서 첫 호출 201, 같은 키 재호출 200, 재고는 한 번만 감소 | |
 | PG 호출 위치 | 트랜잭션 밖 호출 + 보상 | `PaymentRollbackTest` | 거절·타임아웃·확정실패 통과, 재고·포인트 복구 확인 | |
 | 응답 유실 처리 | 망취소 후 보상 | `rollback-pg-timeout` 증거 | pgStateAfter=CANCELED 확인 | |
-| 컴파일·실행 | — | 로컬 Gradle 실행 (AI 작업 환경은 의존성 다운로드가 막혀 빌드 불가) | 로컬 19개 통과, 새 폴더 clone 에서 `test`·`baselineTest`·`bootRun` 성공 | |
-| MySQL 호환 | 같은 SQL 로 동작 | `OrderFlowTest` 를 `mysql` 프로필로 실행·SQL 로그 비교(12/18), FK 도입 뒤 전체 테스트 21개를 MySQL 8.4.13 에서 4회 실행(12/19) | 12/18: `OrderFlowTest` 5개 통과, H2 와 SQL 모양이 조금 다름(`cast`, `id` 컬럼). 12/19: 21개 4회 모두 통과, 데드락 기록 없음 | NAIVE 기준선 2개(`baselineTest`)는 MySQL 에서 돌리지 않았다. 실행 시간은 성능 근거로 쓰지 않음 |
+| 컴파일·실행 | — | 로컬 Gradle 실행 (AI 작업 환경은 의존성 다운로드가 막혀 빌드 불가) | 로컬 19개 통과(12/19), 새 폴더 clone 에서 `test`·`baselineTest`·`bootRun` 성공. 이후 FK 도입 뒤 H2 21개, 복구 배치 추가 뒤 29개 통과 | |
+| MySQL 호환 | 같은 SQL 로 동작 | `OrderFlowTest` 를 `mysql` 프로필로 실행·SQL 로그 비교(12/18), FK 도입 뒤 전체 테스트 21개를 MySQL 8.4.13 에서 4회 실행(12/19), 복구 배치 추가 뒤 29개 3회 실행(12/23) | 12/18: `OrderFlowTest` 5개 통과, H2 와 SQL 모양이 조금 다름(`cast`, `id` 컬럼). 12/19: 21개 4회 통과. 12/23: 29개 3회 통과. 모두 데드락 기록 없음 | NAIVE 기준선 2개(`baselineTest`)는 MySQL 에서 돌리지 않았다. 실행 시간은 성능 근거로 쓰지 않음 |
 | 실행 계획 | 조건부 UPDATE 가 PK 로 접근 | `EXPLAIN UPDATE` 3문장 | `key=PRIMARY`, `rows=1` | 행이 없는 id 와 거의 빈 테이블에서 본 것이라 한계로 기록 |
 | 락 대기 | 같은 행 요청은 줄을 선다 | 두 세션 실험 | 뒤 세션이 앞 세션 커밋까지 대기 후 진행 | 대기 시간은 일부러 트랜잭션을 열어 둔 시간이며 앱 성능 값이 아님 |
-| 물리 FK | 미사용(논리 관계만) 제안  | FK 도입 후 `ForeignKeyTest`(H2·MySQL), 동시성 포함 전체 테스트 | H2 21개 통과. MySQL 8.4.13 에서 FK 7개 확인, 21개 테스트 4회 통과, 데드락 기록 없음 | 선택 이유(K): 고아 행 방지, 부모 삭제 방지, 직접 확인해 보고 싶었다. 4회 실행이라 교착 가능성을 배제하지 못함.  |
+| 물리 FK | 미사용(논리 관계만) 제안 -> 사용으로 변경  | FK 도입 후 `ForeignKeyTest`(H2·MySQL), 동시성 포함 전체 테스트 | H2 21개 통과. MySQL 8.4.13 에서 FK 7개 확인, 21개 테스트 4회 통과, 데드락 기록 없음 | 선택 이유(K): 고아 행 방지, 부모 삭제 방지, 직접 확인해 보고 싶었다. 4회 실행이라 교착 가능성을 배제하지 못함.  |
+| PENDING 복구 배치 | PG 조회 → 취소 → 보상, 취소 실패 시 PENDING 유지 (AI 제안, 초안 코드는 Claude) | `PendingRecoveryTest` 8개, MySQL 8.4.13 전체 테스트 | H2 29개 통과. MySQL 29개 3회 통과, 데드락 기록 없음. 복구 배치 4개 동시 실행에서 주문 20건이 각각 한 번만 복구 ([H2](evidence/recovery-pending-concurrent.txt) · [MySQL](evidence/mysql/recovery-pending-concurrent.txt)) | PG 조회는 mock 이라 실제 PG 미검증.스케줄러(@Scheduled) 연결은 자동 테스트하지 않음. 승인 잔존 주문을 확정하지 않고 취소하는 정책은 AI 제안이며 **[K 확인] 이 정책을 택한 이유를 본인 말로 적을 것** |
 
 ## 2. AI 가 틀렸거나 놓친 것, 그리고 발견·수정
 | 무엇이 | 어떻게 발견했나 | 조치 |

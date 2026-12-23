@@ -5,3 +5,4 @@
 - `fk-*.txt`: 바로 아래는 H2, `mysql/` 안은 MySQL 의 거절 메시지(`cause=`)입니다. DB 가 달라 문구가 다릅니다.
 - `sql-log-orderflow.txt`(H2) / `sql-log-orderflow-mysql.txt`(MySQL): `OrderFlowTest` 의 SQL 로그입니다. 로컬 경로는 `<user>` 로 가렸습니다.
 - `mysql-explain.txt`, `mysql-lock-wait.png`: 실행 계획과 락 대기 실험입니다 (해석과 한계는 `docs/sql-notes.md`).
+- `recovery-pending-concurrent.txt`: PENDING 복구 배치 4개를 동시에 실행한 결과입니다. 바로 아래는 H2, `mysql/` 안은 MySQL 8.4.13 입니다.
